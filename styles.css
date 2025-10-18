@@ -1,0 +1,623 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a0033 0%, #2d1b4e 50%, #1a0033 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 1624px;
+    height: 750px;
+    display: flex;
+    position: relative;
+    background: url('witch tavern.jpg') center/cover no-repeat, linear-gradient(135deg, #2a1845 0%, #1f0f3d 100%);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Left Section - Witch Character */
+.left-section {
+    width: 450px;
+    background: linear-gradient(to right, rgba(42, 24, 69, 0.8), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.witch-character {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.witch-cauldron-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 15px rgba(179, 102, 255, 0.7));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Center Section */
+.center-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* Bulletin Board */
+.bulletin-board {
+    width: 680px;
+    height: 60px;
+    background: linear-gradient(135deg, #3d2a5c 0%, #2d1f4a 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: 2px solid #6b4d8a;
+    overflow: hidden;
+    position: relative;
+}
+
+.bulletin-text {
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: bold;
+    animation: scrollText 10s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Medicine Jar */
+.medicine-jar {
+    position: absolute;
+    bottom: 80px;
+    right: 40px;
+    z-index: 10;
+    width: 200px;
+    height: 200px;
+    background: url('cauldron.jpg') center/contain no-repeat;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    -webkit-mask-image: url('cauldron.jpg');
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-image: url('cauldron.jpg');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    background-color: #4a3d6a; /* Fallback color */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: jarPulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(179, 102, 255, 0.7));
+}
+
+/* Hide the old jar elements */
+.jar-body,
+.jar-liquid {
+    display: none;
+}
+
+.jar-multiplier {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffd700;
+    font-size: 56px;
+    font-weight: bold;
+    z-index: 10;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 
+                 0 0 20px rgba(255, 100, 0, 0.6);
+    animation: multiplierGlow 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes jarPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes liquidWave {
+    0%, 100% { height: 70%; }
+    50% { height: 75%; }
+}
+
+@keyframes multiplierGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    50% { text-shadow: 0 0 40px rgba(255, 255, 255, 1), 0 0 60px rgba(179, 102, 255, 0.8); }
+}
+
+/* Slot Grid */
+.slot-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 20px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.slot-row {
+    display: flex;
+    gap: 8px;
+}
+
+.slot-cell {
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+    border: 3px solid #4a3d6a;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.slot-cell:hover {
+    border-color: #8866ff;
+    box-shadow: 0 0 30px rgba(136, 102, 255, 0.5);
+}
+
+.slot-icon {
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #ff6b9d 0%, #c44569 100%);
+    border-radius: 50%;
+    position: relative;
+}
+
+.slot-icon::before {
+    content: '💎';
+    font-size: 60px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.slot-icon.book {
+    background: radial-gradient(circle, #9d4edd 0%, #7b2cbf 100%);
+}
+
+.slot-icon.book::before {
+    content: '📜';
+}
+
+@keyframes iconSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.multiplier-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.multiplier-text {
+    position: absolute;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ffd700;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Betting Controls */
+.betting-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.balance-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #2d1f4a 0%, #1f1538 100%);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 2px solid #4a3d6a;
+}
+
+.coin-icon {
+    font-size: 24px;
+}
+
+.balance-amount {
+    color: #ffd700;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bet-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #2d1f4a 0%, #1f1538 100%);
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #4a3d6a;
+}
+
+.bet-btn {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4a3d6a 0%, #3d2a5c 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.bet-btn:hover {
+    background: linear-gradient(135deg, #6b4d8a 0%, #4a3d6a 100%);
+    transform: scale(1.1);
+}
+
+.bet-amount {
+    padding: 0 15px;
+    text-align: center;
+}
+
+.bet-label {
+    color: #999;
+    font-size: 12px;
+}
+
+.bet-value {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.action-btn {
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, #0096c7 0%, #005f8a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 180, 216, 0.5);
+}
+
+.action-btn.max-btn {
+    background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+}
+
+.btn-icon {
+    font-size: 20px;
+}
+
+/* Right Section */
+.right-section {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 20px;
+    background: linear-gradient(to left, rgba(42, 24, 69, 0.6), transparent);
+}
+
+.info-panel {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.dice-icon, .menu-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4a3d6a 0%, #3d2a5c 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid #6b4d8a;
+}
+
+.dice-icon:hover, .menu-icon:hover {
+    background: linear-gradient(135deg, #6b4d8a 0%, #4a3d6a 100%);
+    transform: scale(1.1);
+}
+
+/* Crystal Ball */
+.crystal-ball-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: 20px;
+}
+
+.crystal-ball {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 0 transparent);
+}
+
+.crystal-ball:hover {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 25px rgba(179, 102, 255, 0.8));
+}
+
+.crystal-ball:hover .ball-glow {
+    animation: glowPulseHover 1s ease-in-out infinite;
+}
+
+.crystal-ball:hover .ball-inner {
+    box-shadow: 
+        inset 0 -20px 40px rgba(0, 0, 0, 0.3),
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(179, 102, 255, 0.6),
+        0 0 60px rgba(179, 102, 255, 0.4);
+}
+
+.ball-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(179, 102, 255, 0.6) 0%, rgba(179, 102, 255, 0.3) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: glowPulse 3s ease-in-out infinite, colorChange 6s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(179, 102, 255, 0.5);
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% { 
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+@keyframes glowPulseHover {
+    0%, 100% { 
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    50% { 
+        transform: scale(1.4);
+        opacity: 1;
+    }
+}
+
+@keyframes colorChange {
+    0% { 
+        background: radial-gradient(circle, rgba(179, 102, 255, 0.6) 0%, rgba(179, 102, 255, 0.3) 40%, transparent 70%);
+    }
+    25% { 
+        background: radial-gradient(circle, rgba(102, 217, 255, 0.6) 0%, rgba(102, 217, 255, 0.3) 40%, transparent 70%);
+    }
+    50% { 
+        background: radial-gradient(circle, rgba(255, 102, 179, 0.6) 0%, rgba(255, 102, 179, 0.3) 40%, transparent 70%);
+    }
+    75% { 
+        background: radial-gradient(circle, rgba(102, 255, 179, 0.6) 0%, rgba(102, 255, 179, 0.3) 40%, transparent 70%);
+    }
+    100% { 
+        background: radial-gradient(circle, rgba(179, 102, 255, 0.6) 0%, rgba(179, 102, 255, 0.3) 40%, transparent 70%);
+    }
+}
+
+.ball-inner {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 10px;
+    left: 10px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #c0c0c0 50%, #a0a0a0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        inset 0 -30px 50px rgba(0, 0, 0, 0.4),
+        inset 0 5px 20px rgba(255, 255, 255, 0.5),
+        0 15px 40px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.ball-inner::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 25px;
+    width: 70px;
+    height: 50px;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+    border-radius: 50%;
+    animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+.start-text {
+    color: #333;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% { 
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.auto-spin-text {
+    margin-top: 15px;
+    color: #999;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Crystal Ball Stand */
+.ball-stand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -10px;
+    z-index: 5;
+}
+
+.stand-top {
+    width: 100px;
+    height: 15px;
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5335 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+.stand-middle {
+    width: 60px;
+    height: 40px;
+    background: linear-gradient(180deg, #6b5335 0%, #4a3a24 100%);
+    clip-path: polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%);
+    box-shadow: 
+        inset 0 2px 4px rgba(0, 0, 0, 0.3),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.stand-base {
+    width: 120px;
+    height: 20px;
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5335 50%, #4a3a24 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.5),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+}
+
+
+/* Spinning Animation */
+@keyframes spin {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100%); }
+}
+
+.slot-cell.spinning .slot-icon {
+    animation: spin 0.1s linear infinite;
+}
+
+/* Win Animation */
+@keyframes winPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+    }
+}
+
+.slot-cell.winning {
+    animation: winPulse 0.5s ease-in-out 3;
+    border-color: #ffd700;
+}
+
+/* Jar Multiplier Change Animation */
+@keyframes jarChange {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.jar-multiplier.changing {
+    animation: jarChange 0.8s ease-in-out;
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Witch Slot Machine</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Left Section: Witch Character -->
+        <div class="left-section">
+            <div class="witch-character">
+                <img src="Witch With Cauldron.png" alt="Witch with Cauldron" class="witch-cauldron-img">
+                <div class="jar-multiplier">X2</div>
+            </div>
+        </div>
+
+        <!-- Center Section: Medicine Jar & Slot Grid -->
+        <div class="center-section">
+            <!-- Bulletin Board -->
+            <div class="bulletin-board">
+                <div class="bulletin-text">All multiplier reels may show X2, X5 or X10</div>
+            </div>
+
+            <!-- Slot Grid 3x3 -->
+            <div class="slot-grid">
+                <div class="slot-row">
+                    <div class="slot-cell" data-row="0" data-col="0">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">4</div>
+                    </div>
+                    <div class="slot-cell" data-row="0" data-col="1">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">2</div>
+                    </div>
+                    <div class="slot-cell" data-row="0" data-col="2">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">4</div>
+                    </div>
+                </div>
+                <div class="slot-row">
+                    <div class="slot-cell" data-row="1" data-col="0">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">4</div>
+                    </div>
+                    <div class="slot-cell" data-row="1" data-col="1">
+                        <div class="slot-icon book"></div>
+                        <div class="multiplier-text">WILD</div>
+                    </div>
+                    <div class="slot-cell" data-row="1" data-col="2">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">2</div>
+                    </div>
+                </div>
+                <div class="slot-row">
+                    <div class="slot-cell" data-row="2" data-col="0">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">3</div>
+                    </div>
+                    <div class="slot-cell" data-row="2" data-col="1">
+                        <div class="slot-icon book"></div>
+                        <div class="multiplier-text">WILD</div>
+                    </div>
+                    <div class="slot-cell" data-row="2" data-col="2">
+                        <div class="slot-icon"></div>
+                        <div class="multiplier-badge">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Betting Controls -->
+            <div class="betting-controls">
+                <div class="balance-display">
+                    <div class="coin-icon">💰</div>
+                    <div class="balance-amount">1000.00</div>
+                </div>
+                <div class="bet-controls">
+                    <button class="bet-btn decrease">−</button>
+                    <div class="bet-amount">
+                        <div class="bet-label">Total Bet</div>
+                        <div class="bet-value">100.00</div>
+                    </div>
+                    <button class="bet-btn increase">+</button>
+                </div>
+                <button class="action-btn spin-btn">
+                    <span class="btn-icon">🎲</span>
+                    <span class="btn-text">Spin</span>
+                </button>
+                <button class="action-btn max-btn">
+                    <span class="btn-text">Max</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Section: Crystal Ball & Info -->
+        <div class="right-section">
+            <div class="info-panel">
+                <div class="dice-icon">🎲</div>
+                <div class="menu-icon">☰</div>
+            </div>
+            
+            <div class="crystal-ball-container">
+                <div class="crystal-ball">
+                    <div class="ball-glow"></div>
+                    <div class="ball-inner">
+                        <div class="start-text">
+                            START
+                        </div>
+                    </div>
+                </div>
+                <!-- Crystal Ball Stand -->
+                <div class="ball-stand">
+                    <div class="stand-top"></div>
+                    <div class="stand-middle"></div>
+                    <div class="stand-base"></div>
+                </div>
+                <div class="auto-spin-text">Long press for auto spin</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
